@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync,readdirSync} from 'node:fs';import {DICT} from '../core/i18n.js';
+ const m=JSON.parse(readFileSync(new URL('../manifest.json',import.meta.url))),base=new URL('../',import.meta.url);
+ test('MV3, explicit minimum permissions, incognito disabled, no hosts',()=>{assert.equal(m.manifest_version,3);assert.deepEqual(m.permissions,["storage","tabs"]);assert.equal(m.incognito,'not_allowed');assert.equal(m.host_permissions,undefined);assert.equal(m.content_scripts,undefined);assert.match(m.content_security_policy.extension_pages,/connect-src 'none'/);});
+ test('local popup, worker and required icons exist',()=>{for(const f of [m.background.service_worker,m.action.default_popup,...Object.values(m.icons)])assert.ok(existsSync(new URL(f,base)));});
+ test('all icon sizes match manifest',()=>{for(const [size,f] of Object.entries(m.icons)){const b=readFileSync(new URL(f,base));assert.equal(b.readUInt32BE(16),+size);assert.equal(b.readUInt32BE(20),+size);}});
+ test('translations have same keys',()=>assert.deepEqual(Object.keys(DICT.en).sort(),Object.keys(DICT.ar).sort()));
+ test('runtime has no remote script, stylesheet or network client',()=>{for(const folder of ['popup','core'])for(const f of readdirSync(new URL(folder+'/',base)).filter(f=>/\.(js|html|css)$/.test(f))){const s=readFileSync(new URL(folder+'/'+f,base),'utf8');assert.doesNotMatch(s,/(?:src|href)=["']https?:|\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\s*\(/);}});
+ test('manifest and package agree on 0.1.0',()=>assert.equal(JSON.parse(readFileSync(new URL('../package.json',import.meta.url))).version,m.version));
+
+test('toolbar uses versioned new PNG paths at supported display scales',()=>{const icons=m.action.default_icon;assert.deepEqual(Object.keys(icons),['16','24','32','48','128']);for(const [size,path] of Object.entries(icons)){assert.equal(path,`icons/toolbar-v2-${size}.png`);const b=readFileSync(new URL(path,base));assert.equal(b.readUInt32BE(16),+size);assert.equal(b.readUInt32BE(20),+size);if(m.icons[size])assert.deepEqual(b,readFileSync(new URL(m.icons[size],base)));}});

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TabShelf</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="brand"><img src="../icons/icon48.png" width="32" height="32" alt=""><h1>TabShelf</h1></div><img class="shelf" src="shelf.svg" alt=""><div class="header-tools"><button type="button" id="lang">عربي</button><button type="button" id="settings" class="icon-btn"></button></div></header>
+<main><div class="search-wrap"><span id="searchIcon"></span><input id="search" type="search" data-ph="search" maxlength="200" autocomplete="off"><button id="searchKey" type="button" title="Focus search">Ctrl K</button></div>
+<button id="save" class="primary" type="button"><span id="plusIcon"></span><span data-t="save">Save current session</span></button>
+<div class="filters"><button id="all" type="button" class="active" data-t="all">All sessions</button><button id="favorites" type="button" data-t="favorites">Favorites</button></div>
+<div id="sessions" aria-live="polite"></div></main><p id="status" role="status" hidden></p>
+<footer><span id="totals"></span><div id="backupTools"></div></footer>
+<input type="file" id="file" accept=".json,application/json" hidden><dialog id="dialog" aria-labelledby="dialog-title"></dialog><script type="module" src="app.js"></script>
+</body></html>

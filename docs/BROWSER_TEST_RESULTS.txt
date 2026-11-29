@@ -1,0 +1,23 @@
+[PASS] fresh install has no fake sessions
+[PASS] English width and header fit
+[PASS] snapshot dialog lists two eligible tabs
+[PASS] save selected subset
+[PASS] save all supported tabs
+[PASS] favorite filter
+[PASS] search filters list
+[PASS] unsafe edit visibly rejected
+[PASS] rename and add safe link
+[PASS] accessible reorder
+[PASS] current-window restore creates chosen saved links
+[PASS] new-window restore opens first link separately
+[PASS] JSON download contains actual sessions
+[PASS] import same backup does not duplicate
+[PASS] Arabic persisted and RTL
+[PASS] Arabic width and header fit
+[PASS] sample fixture totals
+[PASS] drag handle reorders real rendered rows
+[PASS] delete confirmation removes selected session
+[PASS] no page errors
+[PASS] fresh popup loads last acknowledged storage
+[PASS] fresh popup has no page errors
+[SUMMARY] 22 browser checks passed

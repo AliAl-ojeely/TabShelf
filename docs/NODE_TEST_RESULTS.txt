@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: MV3, explicit minimum permissions, incognito disabled, no hosts
+ok 1 - MV3, explicit minimum permissions, incognito disabled, no hosts
+  ---
+  duration_ms: 7.984755
+  type: 'test'
+  ...
+# Subtest: local popup, worker and required icons exist
+ok 2 - local popup, worker and required icons exist
+  ---
+  duration_ms: 0.891162
+  type: 'test'
+  ...
+# Subtest: all icon sizes match manifest
+ok 3 - all icon sizes match manifest
+  ---
+  duration_ms: 0.663162
+  type: 'test'
+  ...
+# Subtest: translations have same keys
+ok 4 - translations have same keys
+  ---
+  duration_ms: 0.350381
+  type: 'test'
+  ...
+# Subtest: runtime has no remote script, stylesheet or network client
+ok 5 - runtime has no remote script, stylesheet or network client
+  ---
+  duration_ms: 3.824822
+  type: 'test'
+  ...
+# Subtest: manifest and package agree on 0.1.0
+ok 6 - manifest and package agree on 0.1.0
+  ---
+  duration_ms: 0.546706
+  type: 'test'
+  ...
+# Subtest: toolbar uses versioned new PNG paths at supported display scales
+ok 7 - toolbar uses versioned new PNG paths at supported display scales
+  ---
+  duration_ms: 49.609989
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL javascript:alert(1)
+ok 8 - reject unsafe URL javascript:alert(1)
+  ---
+  duration_ms: 2.554596
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL file:///secret
+ok 9 - reject unsafe URL file:///secret
+  ---
+  duration_ms: 0.21162
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL chrome://settings
+ok 10 - reject unsafe URL chrome://settings
+  ---
+  duration_ms: 0.387528
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL data:text/html,x
+ok 11 - reject unsafe URL data:text/html,x
+  ---
+  duration_ms: 0.342146
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL https://u:p@example.com
+ok 12 - reject unsafe URL https://u:p@example.com
+  ---
+  duration_ms: 0.400896
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL not a URL
+ok 13 - reject unsafe URL not a URL
+  ---
+  duration_ms: 1.565605
+  type: 'test'
+  ...
+# Subtest: reject unsafe URL ftp://example.com
+ok 14 - reject unsafe URL ftp://example.com
+  ---
+  duration_ms: 0.39408
+  type: 'test'
+  ...
+# Subtest: normalizes web URL and preserves query
+ok 15 - normalizes web URL and preserves query
+  ---
+  duration_ms: 0.233228
+  type: 'test'
+  ...
+# Subtest: snapshot reads only chosen normal window and filters unsupported/private tabs
+ok 16 - snapshot reads only chosen normal window and filters unsupported/private tabs
+  ---
+  duration_ms: 3.074712
+  type: 'test'
+  ...
+# Subtest: private window rejected before query
+ok 17 - private window rejected before query
+  ---
+  duration_ms: 1.041298
+  type: 'test'
+  ...
+# Subtest: snapshot caps large windows
+ok 18 - snapshot caps large windows
+  ---
+  duration_ms: 1.302527
+  type: 'test'
+  ...
+# Subtest: save chosen subset without closing tabs; persistence across service restart
+ok 19 - save chosen subset without closing tabs; persistence across service restart
+  ---
+  duration_ms: 5.255484
+  type: 'test'
+  ...
+# Subtest: blank name, no tabs and unsafe URL do not mutate state
+ok 20 - blank name, no tabs and unsafe URL do not mutate state
+  ---
+  duration_ms: 0.681161
+  type: 'test'
+  ...
+# Subtest: concurrent saves and language edits serialize
+ok 21 - concurrent saves and language edits serialize
+  ---
+  duration_ms: 0.673291
+  type: 'test'
+  ...
+# Subtest: rename, recolor, edit links, favorite, reorder, delete
+ok 22 - rename, recolor, edit links, favorite, reorder, delete
+  ---
+  duration_ms: 1.14663
+  type: 'test'
+  ...
+# Subtest: search checks names, titles, URLs and Arabic
+ok 23 - search checks names, titles, URLs and Arabic
+  ---
+  duration_ms: 0.61876
+  type: 'test'
+  ...
+# Subtest: restore current reports partial failure and never deletes
+ok 24 - restore current reports partial failure and never deletes
+  ---
+  duration_ms: 2.007098
+  type: 'test'
+  ...
+# Subtest: restore new window opens first then remaining; pin first preserved
+ok 25 - restore new window opens first then remaining; pin first preserved
+  ---
+  duration_ms: 0.954327
+  type: 'test'
+  ...
+# Subtest: restore rejects unknown destination
+ok 26 - restore rejects unknown destination
+  ---
+  duration_ms: 4.675998
+  type: 'test'
+  ...
+# Subtest: backup unchanged skips, conflict preserves both
+ok 27 - backup unchanged skips, conflict preserves both
+  ---
+  duration_ms: 2.310239
+  type: 'test'
+  ...
+# Subtest: malicious mixed backup rejects entirely
+ok 28 - malicious mixed backup rejects entirely
+  ---
+  duration_ms: 2.469488
+  type: 'test'
+  ...
+# Subtest: failed storage write leaves old state and permits retry
+ok 29 - failed storage write leaves old state and permits retry
+  ---
+  duration_ms: 0.483673
+  type: 'test'
+  ...
+# Subtest: duplicate IDs and malformed stored data reject
+ok 30 - duplicate IDs and malformed stored data reject
+  ---
+  duration_ms: 0.237229
+  type: 'test'
+  ...
+# Subtest: runtime only accepts own extension messages and rejects incognito
+ok 31 - runtime only accepts own extension messages and rejects incognito
+  ---
+  duration_ms: 2.940385
+  type: 'test'
+  ...
+# Subtest: runtime returns error rather than claiming success
+ok 32 - runtime returns error rather than claiming success
+  ---
+  duration_ms: 0.715177
+  type: 'test'
+  ...
+# Subtest: reads do not initialize or write storage
+ok 33 - reads do not initialize or write storage
+  ---
+  duration_ms: 38.069504
+  type: 'test'
+  ...
+# Subtest: size guard counts UTF-8 bytes
+ok 34 - size guard counts UTF-8 bytes
+  ---
+  duration_ms: 140.130806
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.020072
